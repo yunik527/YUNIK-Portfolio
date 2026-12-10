@@ -1,0 +1,209 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YUNIK | Developer Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{% static 'portfolio/css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">YUNIK<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="intro">HELLO, MY NAME IS</p>
+
+            <h1>{{ name }}<span>.</span></h1>
+
+            <h2>{{ role }}</h2>
+
+            <p class="hero-description">
+                I am an IT student passionate about programming,
+                web development and building useful applications.
+                Currently learning Django and backend development.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary">
+                    View My Projects
+                </a>
+
+                <a href="#contact" class="btn-secondary">
+                    Contact Me
+                </a>
+            </div>
+
+            <p class="location">📍 {{ location }}</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+
+        <p class="section-label">INTRODUCTION</p>
+
+        <h2>About Me</h2>
+
+        <div class="about-content">
+
+            <p>
+                Hello! I'm {{ name }}, an IT student based in Osaka, Japan.
+
+                I enjoy learning programming and creating websites
+                and applications.
+
+                I have experience building websites using HTML and CSS,
+                and desktop applications using Python and Tkinter.
+
+                Currently, I am learning Django and improving my
+                backend development skills.
+
+                My goal is to become a professional full-stack developer.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+    <section id="skills" class="section skills-section">
+
+        <p class="section-label">WHAT I KNOW</p>
+
+        <h2>My Skills</h2>
+
+        <div class="skills-container">
+
+            {% for skill in skills %}
+
+                <div class="skill-card">
+                    {{ skill }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+
+        <p class="section-label">MY WORK</p>
+
+        <h2>Featured Projects</h2>
+
+        <p class="section-description">
+            Here are some projects I have created while learning
+            programming and web development.
+        </p>
+
+        <div class="projects-container">
+
+            {% for project in projects %}
+
+                <div class="project-card">
+
+                    <div class="project-top">
+                        <span class="project-status">
+                            {{ project.status }}
+                        </span>
+                    </div>
+
+                    <h3>{{ project.title }}</h3>
+
+                    <p>{{ project.description }}</p>
+
+                    <div class="technology">
+                        {{ project.technology }}
+                    </div>
+
+                    {% if project.github %}
+
+                        <a href="{{ project.github }}"
+                           class="github-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View on GitHub ↗
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p>No projects available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-section">
+
+        <p class="section-label">GET IN TOUCH</p>
+
+        <h2>Let's Connect</h2>
+
+        <p>
+            Interested in working together or discussing technology?
+            Feel free to contact me.
+        </p>
+
+        <a href="mailto:{{ email }}" class="btn-primary">
+            Send Me an Email
+        </a>
+
+        <p class="github-profile">
+            <a href="https://github.com/yunik527"
+               target="_blank"
+               rel="noopener noreferrer">
+                My GitHub Profile ↗
+            </a>
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 YUNIK. Built with Python and Django.</p>
+    </footer>
+
+</body>
+</html>
